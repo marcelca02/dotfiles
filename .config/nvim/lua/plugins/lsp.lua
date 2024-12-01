@@ -7,7 +7,6 @@ require("mason-lspconfig").setup({
         "html",
         "tailwindcss",
 	"quick_lint_js",
-        "tsserver",
         "pyright",
     }
 })
@@ -33,11 +32,6 @@ require("lspconfig").rust_analyzer.setup {
 }
 
 require("lspconfig").html.setup {
-    on_attach = on_attach,
-    capabilities = capabilities,
-}
-
-require("lspconfig").tsserver.setup {
     on_attach = on_attach,
     capabilities = capabilities,
 }

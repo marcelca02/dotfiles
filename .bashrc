@@ -88,7 +88,9 @@ fi
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 export CUDA_HOME=/usr/local/cuda
-export PATH=${CUDA_HOME}/bin:${PATH}
+export FLUTTER=/usr/bin/flutter
+export STM32_PROGRAMMER=/home/marcel/st/STM32CubeProgrammer
+export PATH=${CUDA_HOME}/bin:${FLUTTER}/bin:${STM32_PROGRAMMER}/bin:$PATH
 export LD_LIBRARY_PATH=${CUDA_HOME}/lib64:$LD_LIBRARY_PATH
 
 # some more ls aliases
@@ -121,5 +123,9 @@ unset GDK_PIXBUF_MODULE_FILE
 . "$HOME/.cargo/env"
 eval "$(starship init bash)"
 
+export ANDROID_HOME=$HOME/Android/Sdk && export PATH=$PATH:$ANDROID_HOME/emulator && export PATH=$PATH:$ANDROID_HOME/platform-tools
 ## Load Angular CLI autocompletion.
 #source <(ng completion script)
+
+export STM32_PRG_PATH=/home/marcel/st/STM32CubeProgrammer/bin
+. "$HOME/.cargo/env" # Cargo env
