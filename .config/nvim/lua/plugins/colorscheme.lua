@@ -1,5 +1,7 @@
 vim.o.termguicolors = true
-require("tokyonight").setup({
-	style = night,
-})
-vim.cmd[[colorscheme tokyonight]]
+require('lualine').setup {
+  options = {
+    theme = 'nord'
+  }
+}
+vim.cmd[[colorscheme nord]]

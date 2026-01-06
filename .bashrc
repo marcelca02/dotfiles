@@ -87,12 +87,6 @@ fi
 # colored GCC warnings and errors
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
-export CUDA_HOME=/usr/local/cuda
-export FLUTTER=/usr/bin/flutter
-export STM32_PROGRAMMER=/home/marcel/st/STM32CubeProgrammer
-export PATH=${CUDA_HOME}/bin:${FLUTTER}/bin:${STM32_PROGRAMMER}/bin:$PATH
-export LD_LIBRARY_PATH=${CUDA_HOME}/lib64:$LD_LIBRARY_PATH
-
 # some more ls aliases
 #alias ll='ls -l'
 #alias la='ls -A'
@@ -129,3 +123,17 @@ export ANDROID_HOME=$HOME/Android/Sdk && export PATH=$PATH:$ANDROID_HOME/emulato
 
 export STM32_PRG_PATH=/home/marcel/st/STM32CubeProgrammer/bin
 . "$HOME/.cargo/env" # Cargo env
+export PATH="$HOME/.rbenv/bin:$PATH"
+eval "$(rbenv init -)"
+export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"
+export PATH="$PATH:/usr/local/cuda"
+export PATH="$PATH:/usr/bin/flutter"
+export PATH="$PATH:/home/marcel/st/STM32CubeProgrammer"
+export PATH="$PATH:/opt/arm/developmentstudio-2024.1-1"
+export PATH="$PATH:/opt/arm/ArmCompilerforEmbedded6.24"
+export PATH="$PATH:/opt/nvim/"
+export LD_LIBRARY_PATH="/usr/local/cuda/lib64:$LD_LIBRARY_PATH"
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+
+
