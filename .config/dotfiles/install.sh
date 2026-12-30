@@ -29,14 +29,16 @@ install_packages() {
     return
   fi
   echo "==> Paquetes"
-  # Un paquete que no exista en esta versión de Fedora no detiene el resto
   local missing=() p
   for p in "${PACKAGES[@]}"; do
-    rpm -q "$p" >/dev/null 2>&1 || missing+=("$p")
+    rpm -q --whatprovides "$p" >/dev/null 2>&1 || missing+=("$p")
   done
-  for p in "${missing[@]}"; do
-    sudo dnf install -y "$p" </dev/null || FAILED+=("$p")
-  done
+  # Todos de una vez; si falla, uno a uno para que uno solo no detenga el resto
+  if [ ${#missing[@]} -gt 0 ] && ! sudo dnf install -y "${missing[@]}" </dev/null; then
+    for p in "${missing[@]}"; do
+      sudo dnf install -y "$p" </dev/null || FAILED+=("$p")
+    done
+  fi
   if ! command -v starship >/dev/null; then
     # starship no está en los repos oficiales; este COPR es el que indica su web
     { sudo dnf copr enable -y atim/starship </dev/null &&
