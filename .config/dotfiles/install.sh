@@ -13,12 +13,12 @@ PACKAGES=(
   git curl unzip tar gcc gcc-c++ make bash-completion glibc-langpack-en fontconfig
   # terminal
   alacritty tmux neovim vim-enhanced fzf ripgrep nodejs npm
-  # escritorio
-  i3 i3status i3lock dmenu xss-lock picom feh dunst redshift
-  network-manager-applet xorg-x11-server-Xorg xrandr
-  # utilidades que usan los atajos de i3
-  brightnessctl maim scrot xclip xdotool pulseaudio-utils pavucontrol
-  psmisc dolphin firefox
+  # escritorio (sway, Wayland)
+  sway sway-systemd swaybg swayidle swaylock i3status wmenu dunst gammastep
+  network-manager-applet xdg-desktop-portal-wlr xorg-x11-server-Xwayland
+  # utilidades que usan los atajos de sway
+  brightnessctl grimshot wl-clipboard pulseaudio-utils pavucontrol
+  procps-ng dolphin firefox
 )
 
 dot() { git --git-dir="$GIT_DIR_PATH" --work-tree="$HOME" "$@"; }

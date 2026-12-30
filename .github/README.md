@@ -1,6 +1,6 @@
 # dotfiles
 
-Configuración de Fedora con i3, alacritty, tmux, neovim y starship (tema Nord).
+Configuración de Fedora con sway, alacritty, tmux, neovim y starship (tema Nord).
 
 Es un repo *bare* en `~/.dotfiles` con `$HOME` como árbol de trabajo.
 
@@ -17,13 +17,25 @@ bash /tmp/install-dotfiles.sh
 Instala los paquetes, guarda en `~/.dotfiles-backup/` los ficheros que se
 fueran a sobrescribir y despliega el repo. Con `--no-packages` se salta `dnf`.
 
-Después, cierra la sesión y elige **i3** en la pantalla de acceso.
+Después, cierra la sesión y elige **Sway** en la pantalla de acceso.
+
+## Actualizar
+
+```bash
+dotfiles pull
+```
+
+```bash
+~/.config/dotfiles/install.sh
+```
+
+El segundo solo hace falta si han cambiado los paquetes.
 
 ## Uso diario
 
 ```bash
 dotfiles status
-dotfiles add ~/.config/i3/config
+dotfiles add ~/.config/sway/config
 dotfiles commit -m "mensaje"
 dotfiles push
 ```
@@ -40,6 +52,9 @@ dotfiles remote set-url origin git@github.com:marcelca02/dotfiles.git
 
 - `~/.config/nvim/lua/config/options.lua` y
   `~/.config/autostart/battery_notifier.sh` no están en el repo.
-- Brave e IntelliJ IDEA (atajos de i3) no se instalan con el script.
-- `.config/autostart/hdmi.sh` usa `HDMI-1` y `eDP-1`: comprueba los nombres con `xrandr`.
-- `.config/interfaces` y `.config/ly` son del equipo Debian; en Fedora no se usan.
+- Brave e IntelliJ IDEA (atajos de sway) no se instalan con el script.
+- Pantallas: mira los nombres con `swaymsg -t get_outputs` y ajústalas en
+  `~/.config/sway/config`.
+- El teclado es el del sistema (`localectl`).
+- `.config/i3`, `.config/picom`, `.config/autostart/hdmi.sh`, `.config/interfaces`
+  y `.config/ly` son del equipo anterior (Debian, X11) y aquí no se usan.
