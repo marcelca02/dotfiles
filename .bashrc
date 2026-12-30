@@ -2,6 +2,11 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
+# Definiciones globales (Fedora)
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -114,26 +119,48 @@ fi
 
 unset GDK_PIXBUF_MODULEDIR
 unset GDK_PIXBUF_MODULE_FILE
-. "$HOME/.cargo/env"
-eval "$(starship init bash)"
 
-export ANDROID_HOME=$HOME/Android/Sdk && export PATH=$PATH:$ANDROID_HOME/emulator && export PATH=$PATH:$ANDROID_HOME/platform-tools
-## Load Angular CLI autocompletion.
-#source <(ng completion script)
+# Añade un directorio al final del PATH solo si existe y no está ya
+path_append() {
+  [ -d "$1" ] || return 0
+  case ":$PATH:" in *":$1:"*) ;; *) PATH="$PATH:$1" ;; esac
+}
 
-export STM32_PRG_PATH=/home/marcel/st/STM32CubeProgrammer/bin
-. "$HOME/.cargo/env" # Cargo env
-export PATH="$HOME/.rbenv/bin:$PATH"
-eval "$(rbenv init -)"
-export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"
-export PATH="$PATH:/usr/local/cuda"
-export PATH="$PATH:/usr/bin/flutter"
-export PATH="$PATH:/home/marcel/st/STM32CubeProgrammer"
-export PATH="$PATH:/opt/arm/developmentstudio-2024.1-1"
-export PATH="$PATH:/opt/arm/ArmCompilerforEmbedded6.24"
-export PATH="$PATH:/opt/nvim/"
-export LD_LIBRARY_PATH="/usr/local/cuda/lib64:$LD_LIBRARY_PATH"
+# Rust
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# Ruby
+if [ -d "$HOME/.rbenv/bin" ]; then
+  export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$HOME/.rbenv/bin:$PATH"
+fi
+command -v rbenv >/dev/null && eval "$(rbenv init - bash)"
+
+# Android
+if [ -d "$HOME/Android/Sdk" ]; then
+  export ANDROID_HOME="$HOME/Android/Sdk"
+  path_append "$ANDROID_HOME/emulator"
+  path_append "$ANDROID_HOME/platform-tools"
+fi
+
+# STM32 / ARM
+if [ -d "$HOME/st/STM32CubeProgrammer/bin" ]; then
+  export STM32_PRG_PATH="$HOME/st/STM32CubeProgrammer/bin"
+fi
+path_append "$HOME/st/STM32CubeProgrammer"
+path_append /opt/arm/developmentstudio-2024.1-1
+path_append /opt/arm/ArmCompilerforEmbedded6.24
+
+# CUDA
+path_append /usr/local/cuda
+if [ -d /usr/local/cuda/lib64 ]; then
+  export LD_LIBRARY_PATH="/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+
+path_append /usr/bin/flutter
+path_append /opt/nvim
+export PATH
+
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
-
+command -v starship >/dev/null && eval "$(starship init bash)"
