@@ -3,7 +3,7 @@
 set $mod Mod4
 
 set $TERM alacritty
-set $WLLP ~/Imágenes/Wallpapers/bridge.jpg
+set $WLLP ~/Pictures/Wallpapers/bridge.jpg
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -46,14 +46,14 @@ bindsym Ctrl+$mod+Print exec --no-startup-id maim --window $(xdotool getactivewi
 bindsym Ctrl+Shift+Print exec --no-startup-id maim --select | xclip -selection clipboard -t image/png
 
 #Feh set radom wallpaper
-bindsym F4 exec feh --randomize --bg-fill ~/Imágenes/Wallpapers/*
+bindsym F4 exec feh --randomize --bg-fill ~/Pictures/Wallpapers/*
 
-# Light to adjust brightness
-bindsym F6 exec light -A 10
-bindsym F5 exec light -U 10
+# brightnessctl to adjust brightness
+bindsym F6 exec brightnessctl set +10%
+bindsym F5 exec brightnessctl set 10%-
 
 #Screenshot
-bindsym F1 exec scrot -s ~/Imágenes/Screenshots/screenshot.png
+bindsym F1 exec scrot -s ~/Pictures/Screenshots/screenshot.png
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -154,6 +154,7 @@ set $ws5 "5"
 set $ws6 "6"
 set $ws7 "7"
 set $ws8 "8"
+set $ws9 "9"
 
 # workspaces config
 bindsym $mod+1 workspace number $ws1

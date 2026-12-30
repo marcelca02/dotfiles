@@ -6,5 +6,8 @@ alias aliasconf="vim ~/.bash_aliases"
 # shortcut aliases
 alias pio='platformio'
 alias cfzf="fzf --preview='cat {}'"
-alias apt='nala'
-alias _apt='apt'
+# solo en Debian/Ubuntu con nala
+if command -v nala >/dev/null; then
+  alias apt='nala'
+  alias _apt='command apt'
+fi
