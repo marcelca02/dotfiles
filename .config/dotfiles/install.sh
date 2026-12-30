@@ -50,14 +50,34 @@ deploy() {
   echo "==> Dotfiles ($BRANCH)"
   cd "$HOME"
   if [ -d "$GIT_DIR_PATH" ]; then
+    if [ "$(git --git-dir="$GIT_DIR_PATH" rev-parse --is-bare-repository 2>/dev/null)" != true ]; then
+      echo "ERROR: $GIT_DIR_PATH existe pero no es el repo bare. Muévelo y repite." >&2
+      exit 1
+    fi
     echo "Ya existe $GIT_DIR_PATH: no lo toco. Para actualizar: dotfiles pull"
     return
   fi
   # Se clona aparte: si algo falla a medias, se puede volver a ejecutar
-  local tmp="$GIT_DIR_PATH.tmp.$$" backup f
+  local tmp="$GIT_DIR_PATH.tmp.$$" backup f d
+  local -A blocked=()
   git clone --bare --branch "$BRANCH" "$REPO" "$tmp"
   git --git-dir="$tmp" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
   git --git-dir="$tmp" config status.showUntrackedFiles no
+
+  # Comprobar los permisos antes de mover nada
+  while IFS= read -r -d '' f; do
+    d="$HOME/$(dirname "$f")"
+    while [ ! -d "$d" ]; do d="$(dirname "$d")"; done
+    if [ ! -w "$d" ] || [ ! -x "$d" ]; then blocked["$d"]=1; fi
+  done < <(git --git-dir="$tmp" ls-tree -r -z --name-only "$BRANCH")
+  if [ ${#blocked[@]} -gt 0 ]; then
+    rm -rf "$tmp"
+    echo "ERROR: no puedes escribir en estas carpetas. Arréglalo y repite:" >&2
+    for d in "${!blocked[@]}"; do
+      echo "  sudo chown -R \"\$USER:\$(id -gn)\" '$d' && chmod -R u+rwX '$d'" >&2
+    done
+    exit 1
+  fi
 
   backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
   while IFS= read -r -d '' f; do
