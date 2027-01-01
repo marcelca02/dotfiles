@@ -1,7 +1,7 @@
 # ~/.config/starship.toml
 
 format='''
- $directory$battery$git_branch$c$java$rust$python
+ $directory$git_branch$c$java$rust$python
   [└─>](bold green) '''
 
 [aws]
